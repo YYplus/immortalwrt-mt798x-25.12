@@ -88,11 +88,6 @@ jobs:
           # Use the fork's feed list while keeping OpenClash out of runtime APK repositories.
           cp ../feeds.conf.default feeds.conf
           ./scripts/feeds update -a
-
-          # Temporary workaround for missing Rust CI LLVM artifacts (immortalwrt/packages#2022).
-          # Remove once the upstream openwrt-25.12 branch is fixed.
-          sed -i 's/llvm\.download-ci-llvm=true/llvm.download-ci-llvm=false/' feeds/packages/lang/rust/Makefile
-
           ./scripts/feeds install -a
 
           # Pin Vantage to a released version.
